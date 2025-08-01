@@ -106,7 +106,7 @@ export default function Header() {
               >
                 Dashboard
               </Links>
-              <Links
+              {/* <Links
                 className="header-link"
                 color="primary"
                 component={Link}
@@ -114,7 +114,7 @@ export default function Header() {
                 underline="none"
               >
                 Components
-              </Links>
+              </Links> */}
               <Links
                 className="header-link"
                 color="secondary.main"

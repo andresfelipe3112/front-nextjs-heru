@@ -210,20 +210,9 @@ export default function ProductFilter({
   return (
     <Grid container direction="column" rowSpacing={3}>
       <Grid>
-        <Gender gender={filter.gender} handleFilter={handleFilter} />
+        {/* <Price handleFilter={handleFilter} /> */}
       </Grid>
-      <Grid>
-        <Categories categories={filter.categories} handleFilter={handleFilter} />
-      </Grid>
-      <Grid>
-        <Colors colors={filter.colors} handleFilter={handleFilter} />
-      </Grid>
-      <Grid>
-        <Price handleFilter={handleFilter} />
-      </Grid>
-      <Grid>
-        <RatingSection rating={filter.rating} handleFilter={handleFilter} />
-      </Grid>
+
     </Grid>
   );
 }

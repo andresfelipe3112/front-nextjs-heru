@@ -96,39 +96,12 @@ export default function ProductFilterDrawer({
 
   const drawerContent = (
     <Stack sx={{ gap: 0.5, p: 3 }}>
-      <ProductFilterView filter={filter} filterIsEqual={filterIsEqual} handleFilter={handleFilter} initialState={initialState} />
-      <ProductFilter filter={filter} handleFilter={handleFilter} />
+      {/* <ProductFilterView filter={filter} filterIsEqual={filterIsEqual} handleFilter={handleFilter} initialState={initialState} /> */}
+      {/* <ProductFilter filter={filter} handleFilter={handleFilter} /> */}
     </Stack>
   );
 
   return (
-    <Drawer
-      sx={(theme) => ({
-        width: 320,
-        ...(container && { [theme.breakpoints.only('lg')]: { width: 240 } }),
-        flexShrink: 0,
-        zIndex: { xs: 1200, lg: 0 },
-        mr: 0,
-        ...(openFilterDrawer && { [theme.breakpoints.up('md')]: { mr: 2.5 } }),
-        '& .MuiDrawer-paper': {
-          height: { xs: 1, lg: 'auto' },
-          width: 320,
-          ...(container && { [theme.breakpoints.only('lg')]: { width: 240 } }),
-          boxSizing: 'border-box',
-          position: 'relative',
-          boxShadow: 'none'
-        }
-      })}
-      variant={downLG ? 'temporary' : 'persistent'}
-      anchor="left"
-      open={openFilterDrawer}
-      ModalProps={{ keepMounted: true }}
-      onClose={handleDrawerOpen}
-    >
-      <MainCard title="Filter" sx={{ borderRadius: '4px 0 0 4px', borderRight: 'none' }} border={!downLG} content={false}>
-        {downLG && <SimpleBar sx={{ height: `calc(100vh - ${HEADER_HEIGHT}px)` }}>{drawerContent}</SimpleBar>}
-        {!downLG && drawerContent}
-      </MainCard>
-    </Drawer>
+  <></>
   );
 }

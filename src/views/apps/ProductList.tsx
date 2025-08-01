@@ -40,7 +40,7 @@ import {
 import { rankItem } from '@tanstack/match-sorter-utils';
 
 // project-import
-import { useGetProducts } from 'api/products';
+import { deleteProduct, useGetProducts } from 'api/products_heru'; // <--- Asegúrate de importar desde el archivo correcto
 import MainCard from 'components/MainCard';
 import Avatar from 'components/@extended/Avatar';
 import IconButton from 'components/@extended/IconButton';
@@ -171,8 +171,8 @@ function ReactTable({ data, columns }: Props) {
                         onClick={header.column.getToggleSortingHandler()}
                         {...(header.column.getCanSort() &&
                           header.column.columnDef.meta === undefined && {
-                            className: 'cursor-pointer prevent-select'
-                          })}
+                          className: 'cursor-pointer prevent-select'
+                        })}
                       >
                         {header.isPlaceholder ? null : (
                           <Stack direction="row" spacing={1} alignItems="center">
@@ -230,7 +230,7 @@ function ReactTable({ data, columns }: Props) {
 // ==============================|| PRODUCT LIST ||============================== //
 
 export default function ProductList() {
-  const { productsLoading, products: lists } = useGetProducts();
+  const { productsLoading, products: lists } = useGetProducts(); // <--- Aquí ya se usa el hook
 
   const columns = useMemo<ColumnDef<Products>[]>(
     () => [
@@ -340,28 +340,28 @@ export default function ProductList() {
                   {collapseIcon}
                 </IconButton>
               </Tooltip>
-              <Tooltip title="Edit">
-                <IconButton
-                  color="primary"
-                  sx={(theme) => ({ ':hover': { ...theme.applyStyles('dark', { color: 'text.primary' }) } })}
-                  onClick={(e: MouseEvent<HTMLButtonElement>) => {
-                    e.stopPropagation();
-                  }}
-                >
-                  <Edit />
-                </IconButton>
-              </Tooltip>
+
               <Tooltip title="Delete">
                 <IconButton
                   color="error"
                   sx={(theme) => ({ ':hover': { ...theme.applyStyles('dark', { color: 'text.primary' }) } })}
-                  onClick={(e: MouseEvent<HTMLButtonElement>) => {
+                  onClick={async (e: MouseEvent<HTMLButtonElement>) => {
                     e.stopPropagation();
+                    const confirm = window.confirm('¿Estás seguro de que quieres eliminar este producto?');
+                    if (confirm) {
+                      try {
+                        await deleteProduct(row.original.id); // Elimina por ID
+                      } catch (err) {
+                        console.error('Error al eliminar producto:', err);
+                      }
+                    }
                   }}
                 >
                   <Trash />
                 </IconButton>
               </Tooltip>
+
+
             </Stack>
           );
         }
@@ -370,10 +370,10 @@ export default function ProductList() {
     []
   );
   if (productsLoading) return <EmptyTables />;
-
+  // Asegúrate de que `lists` sea un array, si no, usa un array vacío.
   return (
     <>
-      <ReactTable {...{ data: lists, columns }} />
+      <ReactTable {...{ data: lists || [], columns }} />
     </>
   );
 }

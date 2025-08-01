@@ -18,6 +18,7 @@ import SortOptions from 'sections/apps/e-commerce/products/SortOptions';
 
 // assets
 import { ArrowDown2, FilterSearch, SearchNormal1 } from '@wandersonalwes/iconsax-react';
+import { Select } from '@mui/material';
 
 interface ProductHeaderProps {
   handleDrawerOpen: () => void;
@@ -25,9 +26,12 @@ interface ProductHeaderProps {
   filter: ProductsFilter;
 }
 
+const categoriesAvailable = ['all', 'electronics', 'gaming', 'home', 'clothing'];
+
 // ==============================|| PRODUCT - HEADER ||============================== //
 
 export default function ProductsHeader({ filter, handleDrawerOpen, setFilter }: ProductHeaderProps) {
+  console.log("🚀 ~ filter:", filter)
   const downSM = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   // sort options
@@ -63,9 +67,9 @@ export default function ProductsHeader({ filter, handleDrawerOpen, setFilter }: 
         sx={{ alignItems: { xs: 'space-between', sm: 'center' }, justifyContent: { xs: 'center', sm: 'space-between' }, p: 2 }}
       >
         <Stack direction="row" sx={{ gap: 0.5, alignItems: 'center', justifyContent: 'space-between' }}>
-          <Button onClick={handleDrawerOpen} color="secondary" startIcon={<FilterSearch style={{ color: 'secondary.200' }} />} size="large">
+          {/* <Button onClick={handleDrawerOpen} color="secondary" startIcon={<FilterSearch style={{ color: 'secondary.200' }} />} size="large">
             Filter
-          </Button>
+          </Button> */}
 
           <TextField
             sx={{ '& .MuiOutlinedInput-input': { pl: 0 } }}
@@ -83,6 +87,25 @@ export default function ProductsHeader({ filter, handleDrawerOpen, setFilter }: 
               }
             }}
           />
+          <Select
+            size="medium"
+            value={filter.categories[0]}
+            onChange={(e) => {
+              setFilter({
+                ...filter,
+                categories: [e.target.value]
+              });
+            }}
+            displayEmpty
+            sx={{ minWidth: 150 }}
+          >
+            {categoriesAvailable.map((cat) => (
+              <MenuItem key={cat} value={cat}>
+                {cat.charAt(0).toUpperCase() + cat.slice(1)}
+              </MenuItem>
+            ))}
+          </Select>
+
         </Stack>
         <Button
           id="demo-positioned-button"

@@ -139,7 +139,8 @@ export default function Cart({ checkout, onNext, removeProduct, updateQuantity }
                                     variant="rounded"
                                     color="secondary"
                                     type="combined"
-                                    src={row.image ? `${prodImage}/thumbs/${row.image}` : ''}
+                                    src={row.image?.startsWith('http') ? row.image : `${prodImage}/thumbs/${row.image}`}
+
                                   />
                                 </Grid>
                                 <Grid>
@@ -153,10 +154,10 @@ export default function Cart({ checkout, onNext, removeProduct, updateQuantity }
                                     >
                                       {row.name}
                                     </Typography>
-                                    <Typography sx={{ color: 'text.secondary' }}>
+                                    {/* <Typography sx={{ color: 'text.secondary' }}>
                                       {' '}
                                       {colorsData ? colorsData[0].label : 'Multicolor'}
-                                    </Typography>
+                                    </Typography> */}
                                   </Stack>
                                 </Grid>
                               </Grid>

@@ -46,7 +46,8 @@ export default function ProductCard({
   salePrice,
   rating
 }: ProductCardProps) {
-  const prodProfile = image && `${prodImage}/${image}`;
+  const prodProfile = `https://acdn-us.mitiendanube.com/stores/001/593/734/products/ng-a100bt-rj-angulo-554a80fc2c8cfb6e8316986747330025-640-0.jpg`;
+
 
   const [wishlisted, setWishlisted] = useState<boolean>(false);
   const { cart } = useGetCart();
@@ -150,10 +151,7 @@ export default function ProductCard({
                     </Typography>
                   )}
                 </Stack>
-                <Stack direction="row" sx={{ alignItems: 'flex-start' }}>
-                  <Rating precision={0.5} name="size-small" value={rating} size="small" readOnly />
-                  <Typography variant="caption">({rating?.toFixed(1)})</Typography>
-                </Stack>
+            
               </Stack>
 
               <Button variant="contained" onClick={addCart} disabled={!isStock}>

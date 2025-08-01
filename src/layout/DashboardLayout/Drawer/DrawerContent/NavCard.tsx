@@ -17,7 +17,7 @@ const avatar = '/assets/images/users/customer-support-1.png';
 export default function NavCard() {
   return (
     <MainCard sx={{ bgcolor: 'secondary.lighter', m: 3 }}>
-      <Stack sx={{ gap: 2.5, alignItems: 'center' }}>
+      {/* <Stack sx={{ gap: 2.5, alignItems: 'center' }}>
         <CardMedia component="img" image={avatar} />
         <Stack sx={{ alignItems: 'center' }}>
           <Typography variant="h5">Need Support?</Typography>
@@ -30,7 +30,7 @@ export default function NavCard() {
             Get Support
           </Button>
         </AnimateButton>
-      </Stack>
+      </Stack> */}
     </MainCard>
   );
 }

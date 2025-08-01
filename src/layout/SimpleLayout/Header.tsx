@@ -177,7 +177,7 @@ export default function Header({ layout = 'landing', ...others }: Props) {
               >
                 Dashboard
               </Links>
-              <Links
+              {/* <Links
                 className="header-link"
                 color="secondary.main"
                 component={Link}
@@ -185,7 +185,7 @@ export default function Header({ layout = 'landing', ...others }: Props) {
                 underline="none"
               >
                 Components
-              </Links>
+              </Links> */}
               <Links
                 className="header-link"
                 color="secondary.main"

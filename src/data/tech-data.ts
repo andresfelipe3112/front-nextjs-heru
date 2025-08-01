@@ -23,7 +23,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'Tailwind',
     description:
-      'Able Pro with Tailwind CSS lets developers create sleek, professional interfaces quickly. Tailwind utility classes ensure consistent styling across all devices',
+      '  with Tailwind CSS lets developers create sleek, professional interfaces quickly. Tailwind utility classes ensure consistent styling across all devices',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -33,7 +33,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'Bootstrap',
     description:
-      ' Able Pro Bootstrap 5 - the top choice for responsive, mobile-first design, you can achieve both professional functionality and visual appeal.',
+      '   Bootstrap 5 - the top choice for responsive, mobile-first design, you can achieve both professional functionality and visual appeal.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -43,7 +43,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'React MUI',
     description:
-      'Able Pro React dashboard template is a powerful tool that utilizes the Material-UI component library to create stunning and intuitive user interfaces.',
+      '  React dashboard template is a powerful tool that utilizes the Material-UI component library to create stunning and intuitive user interfaces.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -53,7 +53,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'Angular',
     description:
-      'Able Pro Angular dashboard template is a powerful tool that utilizes the Google Material component library to create stunning and intuitive user interfaces.',
+      '  Angular dashboard template is a powerful tool that utilizes the Google Material component library to create stunning and intuitive user interfaces.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -63,7 +63,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'CodeIgniter',
     description:
-      'Able Pro CodeIgniter version is a powerful dashboard template built specifically for developers who use the CodeIgniter PHP framework with Bootstrap.',
+      '  CodeIgniter version is a powerful dashboard template built specifically for developers who use the CodeIgniter PHP framework with Bootstrap.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -73,7 +73,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'ASP.net',
     description:
-      'Able Pro .NET version is a robust dashboard template designed specifically for .NET developers. Its comes with a wide range of pre-built components.',
+      '  .NET version is a robust dashboard template designed specifically for .NET developers. Its comes with a wide range of pre-built components.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -83,7 +83,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'Next js',
     description:
-      'Able Pro Next Js dashboard template is a powerful tool that utilizes the Material-UI component library to create stunning and intuitive user interfaces.',
+      '  Next Js dashboard template is a powerful tool that utilizes the Material-UI component library to create stunning and intuitive user interfaces.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -93,7 +93,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'Vue',
     description:
-      'Able Pro Vue stands out as a versatile and powerful - Vue with Vuetify dashboard combines modern design principles with robust functionality.',
+      '  Vue stands out as a versatile and powerful - Vue with Vuetify dashboard combines modern design principles with robust functionality.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -103,7 +103,7 @@ export const techData = [
     target: '_blank',
     tooltipTitle: 'Vuetify Laravel',
     description:
-      'Able Pro Vue with Laravel is a powerful admin dashboard template integrating Vue.js 3, Vuetify, and Laravel 10, enabling developers to build dynamic, high-performance applications efficiently',
+      '  Vue with Laravel is a powerful admin dashboard template integrating Vue.js 3, Vuetify, and Laravel 10, enabling developers to build dynamic, high-performance applications efficiently',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -113,7 +113,7 @@ export const techData = [
     target: '_self',
     tooltipTitle: 'Live Preview Not Available',
     description:
-      'Able Pro Laravel with Bootstrap provides a powerful set of tools and components, crafted specifically for Laravel, to simplify and accelerate your development process.',
+      '  Laravel with Bootstrap provides a powerful set of tools and components, crafted specifically for Laravel, to simplify and accelerate your development process.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -123,7 +123,7 @@ export const techData = [
     target: '_self',
     tooltipTitle: 'Live Preview Not Available',
     description:
-      'Able Pro Django is a powerful dashboard template designed for developers. it offers an extensive collection of pre-built components for seamless web development.',
+      '  Django is a powerful dashboard template designed for developers. it offers an extensive collection of pre-built components for seamless web development.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -133,7 +133,7 @@ export const techData = [
     target: '_self',
     tooltipTitle: 'Live Preview Not Available',
     description:
-      'Able Pro Node.js combines flexibility and functionality with a variety of pre-built components tailored for Node.js, which make it easier to develop.',
+      '  Node.js combines flexibility and functionality with a variety of pre-built components tailored for Node.js, which make it easier to develop.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -143,7 +143,7 @@ export const techData = [
     target: '_self',
     tooltipTitle: 'Live Preview Not Available',
     description:
-      'Able Pro Flask is a versatile dashboard solution that offers a rich set of pre-built components to simplify web development.',
+      '  Flask is a versatile dashboard solution that offers a rich set of pre-built components to simplify web development.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   },
   {
@@ -153,7 +153,7 @@ export const techData = [
     target: '_self',
     tooltipTitle: 'Live Preview Not Available',
     description:
-      'Able Pro Svelte provides an extensive toolkit and components, allowing you to build dynamic and responsive interfaces with ease and efficiency.',
+      '  Svelte provides an extensive toolkit and components, allowing you to build dynamic and responsive interfaces with ease and efficiency.',
     free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   }
   // {
@@ -163,7 +163,7 @@ export const techData = [
   //   target: '_blank',
   //   tooltipTitle: 'Figma',
   //   description:
-  //     'Able Pro comes with a Figma design file that allows you to customize and fine-tune your dashboard to meet your specific needs.',
+  //     '  comes with a Figma design file that allows you to customize and fine-tune your dashboard to meet your specific needs.',
   //   free: 'https://github.com/phoenixcoded/able-pro-free-admin-dashboard-template'
   // }
 ];

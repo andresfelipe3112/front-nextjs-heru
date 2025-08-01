@@ -39,7 +39,7 @@ export default function AppsPage() {
       image: theme.palette.mode === ThemeMode.DARK ? featureChatDark : featureChatLight,
       title: 'Chat',
       href: 'chat',
-      description: 'Power your web apps with the conceptual chat app of Able Pro Dashboard Template.'
+      description: 'Power your web apps with the conceptual chat app of   Dashboard Template.'
     },
     {
       image: theme.palette.mode === ThemeMode.DARK ? featureEcommerceDark : featureEcommerceLight,

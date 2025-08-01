@@ -223,9 +223,9 @@ export default function SiteTheme() {
         <Stack direction="row" sx={{ alignContent: 'baseline', gap: 1.25 }}>
           <CardMedia component="img" sx={{ width: 66, height: 66 }} src={ImgStar} alt="Star-Img" />
           <Stack sx={{ justifyContent: 'center', gap: 0.5 }}>
-            <Typography sx={{ fontWeight: 'bold' }}>Able pro Branding</Typography>
+            <Typography sx={{ fontWeight: 'bold' }}>  Branding</Typography>
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              Personalize your school and eliminate Able Pro branding from your school website, emails, and products. To access this
+              Personalize your school and eliminate   branding from your school website, emails, and products. To access this
               feature, upgrade to the Professional plan.
             </Typography>
           </Stack>

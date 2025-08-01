@@ -19,10 +19,11 @@ import ProductFilterDrawer from 'sections/apps/e-commerce/products/ProductFilter
 import { GRID_COMMON_SPACING } from 'config';
 import useConfig from 'hooks/useConfig';
 import { resetCart, useGetCart } from 'api/cart';
-import { productFilter, useGetProducts } from 'api/products';
+import { productFilter, useGetProducts } from 'api/products_heru';
 
 // types
 import { Products as ProductsTypo, ProductsFilter } from 'types/e-commerce';
+
 const Main = styled('main', { shouldForwardProp: (prop: string) => prop !== 'open' && prop !== 'container' })<{
   open: boolean;
   container: any;
@@ -67,8 +68,8 @@ const Main = styled('main', { shouldForwardProp: (prop: string) => prop !== 'ope
 
 export default function ProductsPage() {
   // product data
-  const { productsLoading, products } = useGetProducts();
-
+  const { productsLoading, products: allProducts } = useGetProducts();
+  console.log("🚀 ~ allProducts:", allProducts)
   const { cart } = useGetCart();
   const { container } = useConfig();
 
@@ -82,8 +83,6 @@ export default function ProductsPage() {
     if (cart && cart.step > 2) {
       resetCart();
     }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [openFilterDrawer, setOpenFilterDrawer] = useState(true);
@@ -102,25 +101,25 @@ export default function ProductsPage() {
     rating: 0
   };
   const [filter, setFilter] = useState(initialState);
-
-  const filterData = () => {
-    productFilter(filter);
-  };
+  const [filteredProducts, setFilteredProducts] = useState<ProductsTypo[]>([]); 
 
   useEffect(() => {
-    if (!productsLoading) {
-      filterData();
+    if (!productsLoading && allProducts) {
+      const result = productFilter(allProducts, filter);
+      setFilteredProducts(result);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter]);
+  }, [filter, productsLoading, allProducts]);
 
   let productResult: ReactElement | ReactElement[] = [1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
     <Grid key={item} size={{ xs: 12, sm: 6, md: 4 }}>
       <SkeletonProductPlaceholder />
     </Grid>
   ));
-  if (!productsLoading && products && products.length > 0) {
-    productResult = products.map((product: ProductsTypo, index) => (
+
+  // Renderizar basado en el nuevo estado `filteredProducts`
+  if (!productsLoading && filteredProducts && filteredProducts.length > 0) {
+    productResult = filteredProducts.map((product: ProductsTypo, index) => (
       <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }}>
         <ProductCard
           id={product.id}
@@ -138,7 +137,7 @@ export default function ProductsPage() {
         />
       </Grid>
     ));
-  } else if (!productsLoading && products && products.length === 0) {
+  } else if (!productsLoading && filteredProducts && filteredProducts.length === 0) {
     productResult = (
       <Grid sx={{ mt: 3 }} size={12}>
         <ProductEmpty handleFilter={() => setFilter(initialState)} />
@@ -148,14 +147,7 @@ export default function ProductsPage() {
 
   return (
     <Box sx={{ display: 'flex' }}>
-      <ProductFilterDrawer
-        filter={filter}
-        setFilter={setFilter}
-        openFilterDrawer={openFilterDrawer}
-        handleDrawerOpen={handleDrawerOpen}
-        setLoading={setLoading}
-        initialState={initialState}
-      />
+
       <Main open={openFilterDrawer} container={container}>
         <Grid container spacing={GRID_COMMON_SPACING}>
           <Grid size={12}>
@@ -163,7 +155,7 @@ export default function ProductsPage() {
           </Grid>
           <Grid size={12}>
             <Grid container spacing={GRID_COMMON_SPACING}>
-              {isLoading
+              {isLoading || productsLoading
                 ? [1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
                     <Grid key={item} size={{ xs: 12, sm: 6, md: 4, lg: 4 }}>
                       <SkeletonProductPlaceholder />

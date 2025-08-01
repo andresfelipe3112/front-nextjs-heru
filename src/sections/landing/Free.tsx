@@ -42,7 +42,7 @@ export default function FreePage() {
                 </Typography>
               </Grid>
               <Grid size={12}>
-                <Typography>Download the Free MIT Able Pro Dashboard Template before make your purchase decision.</Typography>
+                <Typography>Download the Free MIT   Dashboard Template before make your purchase decision.</Typography>
               </Grid>
             </Grid>
           </FadeInWhenVisible>

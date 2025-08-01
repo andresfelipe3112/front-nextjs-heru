@@ -16,32 +16,13 @@ const icons = {
 
 const loadingMenu: NavItemType = {
   id: 'group-dashboard-loading',
-  title: 'dashboard',
+  title: '',
   type: 'group',
   icon: icons.loading,
   children: [
-    {
-      id: 'dashboard1',
-      title: 'dashboard',
-      type: 'collapse',
-      icon: icons.loading,
-      children: [
-        {
-          id: 'default1',
-          title: 'loading',
-          type: 'item',
-          url: '/dashboard/default',
-          breadcrumbs: false
-        },
-        {
-          id: 'analytics1',
-          title: 'loading',
-          type: 'item',
-          url: '/dashboard/analytics',
-          breadcrumbs: false
-        }
-      ]
-    }
+
+      
+    
   ]
 };
 

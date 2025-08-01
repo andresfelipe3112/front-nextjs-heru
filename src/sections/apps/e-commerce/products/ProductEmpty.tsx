@@ -58,9 +58,9 @@ export default function ProductEmpty({ handleFilter }: ProductEmptyProps) {
               Try checking your spelling or use more general terms
             </Typography>
             <Box sx={{ pt: 3 }}>
-              <Button variant="contained" size="large" color="error" endIcon={<ArrowRight2 />} onClick={() => handleFilter()}>
+              {/* <Button variant="contained" size="large" color="error" endIcon={<ArrowRight2 />} onClick={() => handleFilter()}>
                 Reset Filter
-              </Button>
+              </Button> */}
             </Box>
           </Stack>
         </Grid>

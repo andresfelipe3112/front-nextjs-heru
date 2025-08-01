@@ -24,7 +24,7 @@ export default function GuestGuard({ children }: GuardProps) {
       const res: any = await fetch('/api/auth/protected');
       const json = await res?.json();
       if (json?.protected) {
-        router.push(ispValueAvailable ? '/dashboard/default?isp=1' : '/dashboard/default');
+        router.push(ispValueAvailable ? '/apps/e-commerce/products' : '/apps/e-commerce/products');
       }
     };
     fetchData();

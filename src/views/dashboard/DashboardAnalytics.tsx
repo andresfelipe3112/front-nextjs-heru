@@ -29,57 +29,7 @@ import EcommerceRadial from 'sections/widget/chart/EcommerceRadial';
 export default function DashboardAnalytics() {
   return (
     <Grid container spacing={GRID_COMMON_SPACING}>
-      {/* row 1 */}
-      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
-        <NewOrders />
-      </Grid>
-      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
-        <NewUsers />
-      </Grid>
-      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
-        <Visitors />
-      </Grid>
-      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
-        <Grid container spacing={GRID_COMMON_SPACING}>
-          <Grid size={12}>
-            <DropboxStorage />
-          </Grid>
-          <Grid size={12}>
-            <SwitchBalanace />
-          </Grid>
-        </Grid>
-      </Grid>
-      {/* row 2 */}
-      <Grid size={12}>
-        <ProjectAnalytics />
-      </Grid>
-      {/* row 3 */}
-      <Grid size={{ xs: 12, lg: 3 }}>
-        <Grid container spacing={GRID_COMMON_SPACING}>
-          <Grid size={{ xs: 12, md: 6, lg: 12 }}>
-            <EcommerceIncome />
-          </Grid>
-          <Grid size={{ xs: 12, md: 6, lg: 12 }}>
-            <LanguagesSupport />
-          </Grid>
-        </Grid>
-      </Grid>
-      <Grid size={{ xs: 12, md: 6 }}>
-        <ProductOverview />
-      </Grid>
-      <Grid size={{ xs: 12, lg: 3 }}>
-        <Grid container spacing={GRID_COMMON_SPACING}>
-          <Grid size={{ xs: 12, md: 6, lg: 12 }}>
-            <PaymentHistory />
-          </Grid>
-          <Grid size={{ xs: 12, md: 6, lg: 12 }}>
-            <Stack sx={{ gap: GRID_COMMON_SPACING }}>
-              <EcommerceRadial color="primary.main" />
-              <EcommerceRadial color="error.dark" />
-            </Stack>
-          </Grid>
-        </Grid>
-      </Grid>
+  
     </Grid>
   );
 }

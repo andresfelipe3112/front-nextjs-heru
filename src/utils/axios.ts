@@ -25,7 +25,7 @@ if (typeof window !== 'undefined') {
   axiosServices.interceptors.response.use(
     (response) => response,
     async (error) => {
-      if (error.response.status === 401 && !window.location.href.includes('/login')) {
+      if (error?.response?.status === 401 && !window.location.href.includes('/login')) {
         await signOut();
         window.location.pathname = '/login';
       }

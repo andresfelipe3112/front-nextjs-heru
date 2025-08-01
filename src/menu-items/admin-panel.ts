@@ -33,32 +33,7 @@ const adminPanel: NavItemType = {
           breadcrumbs: false,
           url: '/admin-panel/online-course/dashboard'
         },
-        {
-          id: 'teacher',
-          title: 'teacher',
-          type: 'collapse',
-          children: [
-            {
-              id: 'teacher-list',
-              title: 'list',
-              type: 'item',
-              breadcrumbs: false,
-              url: '/admin-panel/online-course/teacher/list'
-            },
-            {
-              id: 'teacher-apply',
-              title: 'apply',
-              type: 'item',
-              breadcrumbs: false,
-              url: '/admin-panel/online-course/teacher/apply'
-            },
-            {
-              id: 'teacher-add',
-              title: 'add',
-              type: 'item',
-              breadcrumbs: false,
-              url: '/admin-panel/online-course/teacher/add'
-            }
+      
           ]
         },
         {

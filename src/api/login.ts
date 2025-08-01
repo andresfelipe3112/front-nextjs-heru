@@ -1,12 +1,27 @@
 // src/hooks/useAuth.ts
 
 import { useMemo } from 'react';
-import useSWR from 'swr';
+import useSWR, { mutate } from 'swr';
 import { fetcher } from 'utils/axios';
 
+// Definición de tipos para las respuestas de la API
+interface LoginResponse {
+  token: string;
+}
+
+interface ValidateResponse {
+  status: 'valid' | 'invalid';
+}
+
+interface LoginResult {
+  success: boolean;
+  error?: string;
+}
+
 const authEndpoints = {
-  login: '/api/auth/generate-token',
-  validate: '/api/auth/validate-token',
+  // URLs corregidas para usar el puerto 3002
+  login: 'http://localhost:3002/auth/generate-token',
+  validate: 'http://localhost:3002/auth/validate-token',
 };
 
 // Hook para obtener el estado de autenticación (opcional, pero útil)
@@ -14,11 +29,15 @@ export function useAuth() {
   const token = typeof window !== 'undefined' ? localStorage.getItem('authToken') : null;
 
   // Usa SWR para validar el token si existe
-  const { data, error, isLoading } = useSWR(token ? authEndpoints.validate : null, fetcher, {
-    revalidateOnFocus: false,
-    revalidateOnReconnect: false,
-    shouldRetryOnError: false,
-  });
+  const { data, error, isLoading, isValidating } = useSWR<ValidateResponse>(
+    token ? [authEndpoints.validate, token] : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+      shouldRetryOnError: false,
+    }
+  );
 
   const isAuthenticated = !!token && !error && !isLoading && data?.status === 'valid';
 
@@ -27,22 +46,23 @@ export function useAuth() {
       isAuthenticated,
       isAuthLoading: isLoading,
       authError: error,
+      isAuthValidating: isValidating,
     }),
-    [isAuthenticated, isLoading, error]
+    [isAuthenticated, isLoading, error, isValidating]
   );
 
   return memoizedValue;
 }
 
-// Función para iniciar sesión
-export async function login(email, password) {
+// === FUNCIÓN DE LOGIN MODIFICADA PARA USAR userid Y role ===
+export async function login(userid: string, role: string): Promise<LoginResult> {
   try {
     const response = await fetch(authEndpoints.login, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ userid, role }),
     });
 
     if (!response.ok) {
@@ -50,12 +70,12 @@ export async function login(email, password) {
       throw new Error(errorData.message || 'Login failed');
     }
 
-    const data = await response.json();
+    const data: LoginResponse = await response.json();
     const { token } = data;
     localStorage.setItem('authToken', token);
 
     return { success: true };
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error during login:', error);
     return { success: false, error: error.message };
   }
@@ -64,14 +84,6 @@ export async function login(email, password) {
 // Función para cerrar sesión
 export function logout() {
   localStorage.removeItem('authToken');
-  // Opcional: limpiar cache de SWR si es necesario
-  // mutate(authEndpoints.validate, null, false);
-}
-
-// Hook para usar las funciones de autenticación
-export function useAuthActions() {
-  return {
-    login,
-    logout,
-  };
+  // Opcional: limpiar la caché de SWR para forzar una revalidación
+  mutate(authEndpoints.validate, null, false);
 }

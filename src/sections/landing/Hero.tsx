@@ -110,7 +110,7 @@ export default function HeroPage() {
                         lineHeight: { xs: 1.4, md: 1.4 }
                       }}
                     >
-                      Able Pro is the one of the Featured admin dashboard template in Envato Marketplace and used by over 5.5K+ Customers
+                        is the one of the Featured admin dashboard template in Envato Marketplace and used by over 5.5K+ Customers
                       worldwide.
                     </Typography>
                   </motion.div>

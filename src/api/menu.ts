@@ -46,7 +46,7 @@ export function useGetMenu() {
           if (Array.isArray(group.children)) {
             return {
               ...group,
-              children: [...group.children, staticMenuItem]
+              children: [...group.children]
             };
           }
           return group;

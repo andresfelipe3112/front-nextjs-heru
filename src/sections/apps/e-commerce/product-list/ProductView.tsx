@@ -17,7 +17,7 @@ export default function ProductView({ data }: any) {
     <Grid container spacing={2.5} sx={{ pl: { xs: 0, sm: 5, md: 6, lg: 10, xl: 12 } }}>
       <Grid size={{ xs: 6, sm: 5, md: 4, lg: 3 }}>
         <Box sx={{ position: 'relative', bgcolor: 'secondary.200' }}>
-          <CardMedia component="img" alt="product" src={data.image && `${productImage}/${data.image}`} />
+          <CardMedia component="img" alt="product"   src={data.image?.startsWith('http') ? data.image : `${productImage}/${data.image}`} />
           <Chip
             label={data.isStock ? 'In Stock' : 'Out of Stock'}
             color={data.isStock ? 'success' : 'error'}

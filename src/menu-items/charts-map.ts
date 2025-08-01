@@ -15,37 +15,37 @@ const icons = {
 
 const chartsMap: NavItemType = {
   id: 'group-charts-map',
-  title: 'charts-map',
+  title: '',
   icon: icons.charts,
   type: 'group',
   children: [
-    {
-      id: 'react-chart',
-      title: 'charts',
-      type: 'collapse',
-      icon: icons.chart,
-      children: [
-        {
-          id: 'apexchart',
-          title: 'apexchart',
-          type: 'item',
-          url: '/charts/apexchart'
-        },
-        {
-          id: 'org-chart',
-          title: 'org-chart',
-          type: 'item',
-          url: '/charts/org-chart'
-        }
-      ]
-    },
-    {
-      id: 'map',
-      title: 'map',
-      type: 'item',
-      url: '/map',
-      icon: icons.map
-    }
+    // {
+    //   id: 'react-chart',
+    //   title: 'charts',
+    //   type: 'collapse',
+    //   icon: icons.chart,
+    //   children: [
+    //     {
+    //       id: 'apexchart',
+    //       title: 'apexchart',
+    //       type: 'item',
+    //       url: '/charts/apexchart'
+    //     },
+    //     {
+    //       id: 'org-chart',
+    //       title: 'org-chart',
+    //       type: 'item',
+    //       url: '/charts/org-chart'
+    //     }
+    //   ]
+    // },
+    // {
+    //   id: 'map',
+    //   title: 'map',
+    //   type: 'item',
+    //   url: '/map',
+    //   icon: icons.map
+    // }
   ]
 };
 
